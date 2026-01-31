@@ -1,0 +1,60 @@
+TENET Landing Website v1 — Tech Stack 
+1) Purpose & build targets
+ Build a single-page landing website (9 sections/“viewports”) with heavy motion +
+interactive components (Spline hero, BubbleMenu, BounceCards, ChromaGrid,
+Before/After slider) and a primary WhatsApp “Connect” CTA.
+ Optimize for fast load + smooth scroll on mobile, while keeping the “minimal,
+spacious” aesthetic from your reference.
+2) Primary dev tool: Google Antigravity
+ Google Antigravity is an agentic development platform where agents can plan,
+execute, and verify tasks across editor/terminal/browser, and it supports artifacts
+(plans, screenshots, recordings) to review work.
+ Recommended workflow for this project: use Planning mode for new sections (it
+generates an implementation plan + task list first) and Fast mode for small
+edits/tweaks, as described in Google’s “Getting Started” codelab.
+ Use Antigravity’s browser/verification flow to catch UI + interaction issues early
+(hover states, scroll animations, responsiveness).
+3) Application stack (what we build with)
+Frontend framework
+ Next.js 14 (App Router) + React 18 + TypeScript (single-page route).
+Styling
+ Tailwind CSS (fast iteration; matches your tokenized spacing/colors from Design
+Doc).
+Animation / interaction
+ Framer Motion (scroll reveals, section transitions).
+ GSAP (fine control for “magnetic” / elastic / timeline style interactions if needed).
+3D
+ Spline in React via @splinetool/react-spline for the Hero abstract shape.
+Interactive UI components
+ BubbleMenu (Problems) — organic scatter bubbles + hover tooltips.
+ BounceCards (Trusted By) — elastic entrance + stacked cards.
+ ChromaGrid (Portfolio) — magnetic cursor grid on desktop, tap-focused layout on
+mobile.
+ Before/After slider — a compare component (or a simple custom slider) under
+Problems.
+Icons + utilities
+ react-icons (icons), clsx + tailwind-merge (className utilities).
+WhatsApp CTA
+ Use a simple wa.me deeplink: https://wa.me/<number>?text=<encoded_message> for “Connect” (no API key
+required for basic linking).
+4) Repo structure & scripts (copy-paste friendly)
+Suggested structure
+ app/page.tsx → composes all sections in order.
+ components/sections/* → Hero.tsx, Problems.tsx, Explore.tsx, HowItWorks.tsx, Trust
+edBy.tsx, Portfolio.tsx, About.tsx, FAQ.tsx, FinalCTA.tsx.
+ components/interactive/* → SplineScene.tsx, BubbleMenu.tsx, BounceCards.tsx, C
+hromaGrid.tsx, BeforeAfterSlider.tsx.
+ public/mockups/* → flat portfolio screenshots.
+ lib/constants.ts → WhatsApp number + message + links.
+Core scripts
+ pnpm dev (local dev)
+ pnpm build (production build)
+ pnpm start (serve production)
+5) Deployment, analytics, and ops
+Hosting
+ Deploy on Vercel (simple CI/CD on Git push) for a Next.js-first setup.
+Analytics
+ Add Google Analytics 4 (optional at v1, but useful to measure your lead goal).
+Performance basics
+ Compress images (WebP if possible), lazy-load non-critical media, and treat
+Spline/3D as progressively enhanced on mobile (load after first interaction/idle). 

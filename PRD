@@ -1,0 +1,282 @@
+TENET Landing Website v1 - Product Requirements Document
+Document Version: 1.0
+Date: January 30, 2026
+Project: TENET Landing Website
+Status: Approved
+
+1. Product Overview
+TENET Landing Website is a single marketing page for our small web-services operation that builds mobile-friendly websites for local businesses using templates and a student-led team, with affordable pricing and a simple way to reach us.
+
+This document defines the requirements, scope, and success criteria for the first version of the TENET landing website.
+
+2. Product Goal
+The goal of the TENET website is to act as the main company site where visitors can understand the work we do, learn about us, see examples of our work, explore what we offer, and easily contact us.
+
+In the long term, the website should help TENET run smoothly with minimal manual effort while consistently attracting new customers.
+
+3. Target User
+Primary Users
+Local business owners running gyms, salons, clinics, hotels, restaurants, and any small-medium scale business.
+
+Geographic Focus
+Bijapur or any remote tier 2-3 areas.
+
+User Characteristics
+\begin{itemize}
+\item Small shops and service businesses that need simple good-looking websites
+\item Frustrated with agency overpricing and lack of transparency
+\item Limited exposure and reach in their local markets
+\item Low to moderate social media engagement
+\item Budget-conscious but willing to invest in professional web presence
+\item Comfortable using WhatsApp but not necessarily tech-savvy
+\end{itemize}
+
+4. Core Value Proposition
+"Intuitive, attractive, clean websites that help local businesses get more calls and customers – delivered fast at fair prices."
+
+This value proposition positions TENET as:
+
+\begin{itemize}
+\item Accessible and affordable (not overpriced like agencies)
+\item Design-focused (intuitive, attractive, clean)
+\item Results-oriented (more calls and customers)
+\item Fast and reliable (delivered quickly)
+\item Transparent (fair pricing)
+\end{itemize}
+
+5. Success Metrics
+M1: Revenue Generation
+At least 1 paid website project generated via this landing page in the first 2 months.
+
+M2: Lead Acquisition
+At least 3 leads (WhatsApp messages, calls, or form submissions) from local businesses in the first month.
+
+Future Metrics (Post-v1)
+\begin{itemize}
+\item Primary CTA click-through rate
+\item Average time on page
+\item Scroll depth (percentage reaching portfolio/testimonials)
+\item Conversion rate (leads to paid projects)
+\end{itemize}
+
+6. Scope
+In Scope for v1
+\begin{itemize}
+\item Single landing page (no multi-page site)
+\item Hero section with core value proposition and primary CTA
+\item Problems section addressing tier 2-3 business owner pain points
+\item Explore section (services/offer) explaining the website package
+\item How it works section with simple process steps
+\item Trusted by section (testimonials and reviews)
+\item Portfolio/Examples section with before/after mockups
+\item About us section featuring student team story and Bijapur focus
+\item FAQ section addressing common questions
+\item Final CTA section with WhatsApp button repeat
+\item Animation or video background in hero section
+\item Mobile-responsive design
+\end{itemize}
+
+Out of Scope for v1
+\begin{itemize}
+\item Pricing information display
+\item Blog or news section
+\item Client login or dashboard
+\item Online payment integration
+\item Multi-language support (English only for v1)
+\item E-commerce features
+\item Advanced SEO optimization
+\item Content management system
+\end{itemize}
+
+Future Expansion Considerations
+The website architecture should be designed to accommodate future additions:
+
+\begin{itemize}
+\item Additional service packages
+\item Case study pages
+\item Blog integration
+\item Client portal
+\item Online booking or payment
+\item Multi-language support
+\item Advanced analytics dashboard
+\end{itemize}
+
+7. User Actions and Primary Flow
+Primary User Journey
+\begin{enumerate}
+\item Land on page → User sees hero section with video/animation background, core value proposition, and WhatsApp CTA
+\item Scroll to Problems → User recognizes their pain points (overpriced agencies, outdated sites, no exposure)
+\item Scroll to Explore → User understands what they get (4-5 page mobile site, templates, student team execution)
+\item Scroll to How it works → User sees simple process steps making it feel achievable
+\item Scroll to Trusted by → User builds trust through reviews and testimonials
+\item Scroll to Portfolio → User sees concrete examples and before/after mockups
+\item Click WhatsApp CTA → User initiates contact via WhatsApp with pre-filled message
+\end{enumerate}
+
+Primary Call-to-Action
+WhatsApp chat – Opens WhatsApp with pre-filled message template connecting user directly to TENET team.
+
+CTA appears in:
+
+\begin{itemize}
+\item Hero section (primary placement)
+\item Final CTA section at page bottom
+\item Optionally: sticky button on mobile
+\end{itemize}
+
+Secondary User Flows
+\begin{itemize}
+\item Scroll to About us → Understand student team background and local connection
+\item Read FAQ → Answer objections and clarify process
+\item Engage with video/animation → Stay engaged and understand brand aesthetic
+\end{itemize}
+
+Visual Design Philosophy
+Design follows spacious, minimal aesthetic inspired by modern hero-focused layouts:
+
+\begin{itemize}
+\item Lots of white space and clean typography
+\item No visual clutter
+\item Hero-focused with full viewport height hero section
+\item Smooth scroll between sections
+\item Modern flow with subtle animations
+\item Business-focused visuals (mockups of gym/salon sites, local Bijapur aesthetic)
+\end{itemize}
+
+8. Content Sections (Page Structure)
+The landing page follows this section order optimized for conversion:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Section} & \textbf{Purpose} \
+\hline
+
+Hero & Core value proposition, WhatsApp CTA, video/animation background to create immediate impact \
+\hline
+
+Problems & Articulate pain points for tier 2-3 business owners to build empathy and relevance \
+\hline
+
+Explore & Explain what users get (4-5 page mobile site, templates, student team) \
+\hline
+
+How it works & Show simple process steps to reduce friction and build confidence \
+\hline
+
+Trusted by & Display reviews and testimonials to establish credibility \
+\hline
+
+Portfolio/Examples & Showcase before/after mockups as social proof and quality demonstration \
+\hline
+
+About us & Share student team story and Bijapur focus to build personal connection \
+\hline
+
+FAQ & Address common questions and objections proactively \
+\hline
+
+Final CTA & Repeat WhatsApp button for users ready to convert \
+\hline
+\end{tabular}
+\end{table}
+
+Navigation
+Navigation structure will be finalized during design phase. Options include:
+
+\begin{itemize}
+\item Simple top navigation bar (Home, Explore, About, Contact)
+\item Minimal logo + CTA button only
+\item Sticky navigation on scroll
+\end{itemize}
+
+9. Technical Considerations
+Platform and Technology
+To be defined in Tech Stack document. Considerations:
+
+\begin{itemize}
+\item Fast loading performance
+\item Mobile-first responsive design
+\item WhatsApp API integration for CTA
+\item Video/animation hosting and optimization
+\item Analytics integration (Google Analytics or similar)
+\end{itemize}
+
+Performance Requirements
+\begin{itemize}
+\item Page load time under 3 seconds on 3G connection
+\item Smooth scroll performance on mobile devices
+\item Video/animation optimized for bandwidth
+\item Images properly compressed and lazy-loaded
+\end{itemize}
+
+Browser and Device Support
+\begin{itemize}
+\item Modern browsers (Chrome, Firefox, Safari, Edge - latest 2 versions)
+\item Mobile devices (iOS 12+, Android 8+)
+\item Responsive breakpoints: mobile (320px+), tablet (768px+), desktop (1024px+)
+\end{itemize}
+
+10. Constraints and Assumptions
+Constraints
+\begin{itemize}
+\item Limited budget for v1 (student-led project)
+\item No dedicated backend infrastructure initially
+\item Single language (English) only
+\item No real client testimonials yet (may use placeholder or early feedback)
+\item Portfolio examples may be mockups rather than live client sites
+\end{itemize}
+
+Assumptions
+\begin{itemize}
+\item Target users have WhatsApp installed and use it regularly
+\item Users primarily access from mobile devices
+\item Users prefer direct messaging over form fills
+\item Local business owners in tier 2-3 cities are underserved by current agencies
+\item Student-led positioning is viewed positively (fresh, affordable, relatable)
+\end{itemize}
+
+11. Open Questions and Decisions Needed
+To be resolved in App Flow phase:
+\begin{itemize}
+\item WhatsApp pre-filled message exact wording
+\item Hero video content source (stock footage vs custom)
+\item Portfolio content (real examples vs mockups for v1)
+\item Specific business types to highlight in Problems section
+\end{itemize}
+
+To be resolved in Design phase:
+\begin{itemize}
+\item Navigation bar structure and content
+\item Color scheme and brand identity
+\item Typography choices
+\item Animation/video specific content and style
+\item Testimonial format (with photos, text only, video)
+\end{itemize}
+
+12. Timeline and Next Steps
+Immediate Next Steps
+\begin{enumerate}
+\item Complete App Flow document
+\item Create Design document
+\item Finalize Tech Stack
+\item Develop UI Guidelines
+\item Create Security Checklist
+\end{enumerate}
+
+Development Phases
+\begin{itemize}
+\item Phase 1: PRD and planning (current)
+\item Phase 2: Design and content creation
+\item Phase 3: Development and implementation
+\item Phase 4: Testing and refinement
+\item Phase 5: Launch and iteration
+\end{itemize}
+
+Document Approval
+Created by: TENET Team
+Date: January 30, 2026
+Status: Approved and locked for v1
+
+This PRD serves as the foundational document for TENET Landing Website v1 and should be referenced throughout the design, development, and launch process.

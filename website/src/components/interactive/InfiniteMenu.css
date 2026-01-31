@@ -1,0 +1,168 @@
+/* InfiniteMenu.css */
+
+#infinite-grid-menu-canvas {
+    cursor: grab;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    outline: none;
+    touch-action: none;
+    /* Prevent scroll on mobile while interacting */
+}
+
+#infinite-grid-menu-canvas:active {
+    cursor: grabbing;
+}
+
+.action-button {
+    position: absolute;
+    left: 50%;
+    z-index: 10;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    background: #FFD54F;
+    /* TENET Gold */
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 5px solid #000;
+    box-shadow: 0 0 20px rgba(255, 213, 79, 0.4);
+    /* Glow effect */
+    transition: all 0.3s ease;
+}
+
+.action-button:hover {
+    transform: translateX(-50%) scale(1.1);
+    background: #ffe082;
+}
+
+/* Improved Text Positioning */
+.face-title {
+    user-select: none;
+    position: absolute;
+    font-family: 'Clash Display', sans-serif;
+    font-weight: 700;
+    font-size: 3.5rem;
+    /* Larger Title */
+    left: 10%;
+    top: 40%;
+    transform: translate(0, -50%);
+    color: #FFD54F;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.action-button-icon {
+    user-select: none;
+    position: relative;
+    color: #000;
+    /* Black icon on gold */
+    top: 0px;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.face-description {
+    user-select: none;
+    position: absolute;
+    left: 10%;
+    top: 55%;
+    /* Below Title */
+    width: 400px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+    text-align: left;
+    /* Left align for better reading */
+    pointer-events: none;
+    z-index: 20;
+
+    /* Glass background for readability */
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 213, 79, 0.1);
+}
+
+.face-title.active,
+.face-description.active {
+    opacity: 1;
+    transform: translate(0, 0);
+    /* Reset transform for cleaner positioning */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.face-title.inactive,
+.face-description.inactive {
+    opacity: 0;
+    transform: translate(-20px, 0);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.action-button {
+    position: absolute;
+    right: 15%;
+    /* Move button to right side */
+    top: 50%;
+    transform: translate(0, -50%);
+    z-index: 30;
+}
+
+.action-button.active {
+    opacity: 1;
+    pointer-events: auto;
+    transition: all 0.4s ease;
+    transform: translate(0, -50%) scale(1);
+}
+
+.action-button.inactive {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(20px, -50%) scale(0.8);
+    transition: all 0.2s ease;
+}
+
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .face-title {
+        font-size: 2rem;
+        left: 50%;
+        top: 35%;
+        transform: translate(-50%, -50%) !important;
+        text-align: center;
+        width: 90%;
+    }
+
+    .face-description {
+        font-size: 0.95rem;
+        left: 50%;
+        top: 55%;
+        width: 90%;
+        transform: translate(-50%, 0) !important;
+        text-align: center;
+        padding: 0.8rem;
+    }
+
+    .face-title.active,
+    .face-description.active {
+        transform: translate(-50%, 0) !important;
+    }
+
+    .action-button.active {
+        right: 50%;
+        top: 85%;
+        transform: translate(50%, 0) scale(1) !important;
+    }
+}
+
+@media (max-width: 1500px) {
+    /* Removed the display: none to ensure visibility on smaller screens */
+}

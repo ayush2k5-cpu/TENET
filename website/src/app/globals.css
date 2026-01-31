@@ -14,7 +14,7 @@
   --color-text-primary: #F5F5F5;
   --color-text-secondary: #A7A9A9;
   --color-whatsapp: #25D366;
-  
+
   /* Spacing (8px base grid) */
   --space-1: 8px;
   --space-2: 16px;
@@ -24,7 +24,7 @@
   --space-6: 64px;
   --space-7: 96px;
   --space-8: 120px;
-  
+
   /* Animation */
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
@@ -42,10 +42,23 @@
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
   --color-whatsapp: var(--color-whatsapp);
-  
+
   /* Fonts */
   --font-display: 'Clash Display', sans-serif;
   --font-body: 'Space Grotesk', sans-serif;
+}
+
+/* Accent color utilities */
+.text-accent {
+  color: var(--color-accent);
+}
+
+.bg-accent {
+  background-color: var(--color-accent);
+}
+
+.border-accent {
+  border-color: var(--color-accent);
 }
 
 /* ==========================================
@@ -73,7 +86,8 @@ body {
    Typography
    ========================================== */
 
-h1, h2 {
+h1,
+h2 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.1;
@@ -213,27 +227,36 @@ p {
    ========================================== */
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.02);
   }
 }
 
 @keyframes bounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-8px);
   }
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -256,6 +279,7 @@ p {
    ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -263,7 +287,7 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  
+
   html {
     scroll-behavior: auto;
   }

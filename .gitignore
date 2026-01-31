@@ -1,0 +1,24 @@
+# Temporary files
+.tmp/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Local config
+*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node modules (if applicable)
+node_modules/
+
+# Logs
+*.log

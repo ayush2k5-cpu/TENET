@@ -23,7 +23,7 @@ export const NAV_LINKS = [
 export const HERO_CONTENT = {
     headline: "Modernity Built on Bedrock",
     subheadline:
-        "Beautiful websites for local businesses. Built by students who care. Delivered in weeks, not months.",
+        "2026 ! and you still aren't online?     Even the pigeons have retired.",
     ctaText: "Connect on WhatsApp",
 };
 
@@ -59,9 +59,9 @@ export const PROBLEMS = [
 export const SERVICES = [
     {
         icon: "layout",
-        title: "4-5 Page Website",
+        title: "A Web Presence",
         description:
-            "Complete website with Home, About, Services, Gallery, and Contact pages. Everything you need to get started.",
+            "Complete website with customised design and development. Everything you need to get started.",
     },
     {
         icon: "smartphone",
@@ -71,15 +71,15 @@ export const SERVICES = [
     },
     {
         icon: "message-circle",
-        title: "WhatsApp Integration",
+        title: "Chat Integration",
         description:
-            "Click-to-chat buttons that connect customers directly to your WhatsApp. Never miss a lead.",
+            "Click-to-chat buttons that connect customers directly to your WhatsApp , Instagram or Discord. Never miss a lead.",
     },
     {
         icon: "rocket",
         title: "Fast Delivery",
         description:
-            "Ready in 2-3 weeks, not months. We work efficiently so you can start growing faster.",
+            "Ready in few weeks, not months. We work efficiently so you can start growing faster.",
     },
 ];
 
@@ -87,14 +87,14 @@ export const SERVICES = [
 export const PROCESS_STEPS = [
     {
         number: 1,
-        title: "Connect via WhatsApp",
+        title: "Connect with us",
         description: "Message us with your business details and requirements.",
         icon: "message-circle",
     },
     {
         number: 2,
         title: "Choose Template",
-        description: "Pick from our collection of modern, industry-specific designs.",
+        description: "Pick from our collection of modern, industry-specific designs or get a custom design.",
         icon: "layout",
     },
     {
@@ -106,7 +106,7 @@ export const PROCESS_STEPS = [
     {
         number: 4,
         title: "Launch",
-        description: "Your website goes live. Start getting more customers!",
+        description: "You go live and congratulations you belong to the elite.",
         icon: "rocket",
     },
 ];
@@ -179,12 +179,14 @@ export const PORTFOLIO_PROJECTS = [
 
 // About Section
 export const ABOUT_CONTENT = {
-    headline: "Built by Students, for Local Businesses",
-    story: `We're a team of passionate students from Bijapur who believe every local business deserves a stunning online presence.
+    headline: "Elevating the neighborhood, one pixel at a time.",
+    story: `We're a team of passionate freelancers who believe every story is just one step away from being the next big thing. With Tenet no venture is bound by the size of the town, city or country it belongs to.
 
-Frustrated by agencies charging lakhs for basic websites, we decided to do something about it. We combine fresh design thinking with technical skills to deliver modern, mobile-first websites at fair prices.
+We're here to bridge the gap between ambition and visibility. In a world where first impressions happen online, we make sure your business makes the right one.
 
-Our mission is simple: help local businesses in tier 2-3 cities compete in the digital world. No jargon, no hidden costs, just clean websites that work.`,
+Frustrated by agencies charging lakhs for basic services, we decided to do something about it. We combine fresh design thinking with technical skills to deliver modern proven revamp for your business.
+
+Our mission is simple:"Your business has the legacy; we simply provide the platform to scale it. We focus on tier-2 and tier-3 cities because we believe a local legend shouldn't be held back by a lack of digital presence. No hidden fees or unnecessary jargon—just purposeful solutions built to turn neighborhood gems into national icons."`,
     badges: [
         { icon: "shield-check", text: "100% Satisfaction Guarantee" },
         { icon: "map-pin", text: "Local Support" },

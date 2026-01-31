@@ -1,0 +1,1197 @@
+TENET Landing Website v1 - Design Document
+Document Version: 1.0
+Date: January 30, 2026
+Project: TENET Landing Website
+Status: Approved
+
+1. Document Purpose
+This Design Document defines the complete visual language, interaction patterns, and aesthetic direction for the TENET Landing Website v1. It translates the PRD requirements and App Flow structure into concrete design specifications that guide development.
+
+Design Philosophy: Minimal, spacious, modern aesthetic inspired by the samurai reference image - clean lines, generous whitespace, intentional use of accent color, and focus on content over decoration.
+
+2. Visual Identity
+Brand Aesthetic
+Core Principles:
+\begin{itemize}
+\item Minimal: Remove everything unnecessary, keep only what serves purpose
+\item Spacious: Generous padding, breathing room, never cramped
+\item Modern: Contemporary web patterns, smooth animations, clean typography
+\item Confident: Bold statements, clear hierarchy, no hedging
+\item Accessible: High contrast, readable fonts, obvious interactive elements
+\end{itemize}
+
+Mood Board References:
+
+Samurai aesthetic: Disciplined, minimal, purposeful, spacious composition
+
+Modern SaaS landing pages: Clean, conversion-focused, animated
+
+Japanese design: Negative space as design element, restraint, precision
+
+3. Color Palette
+Primary Colors
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Name} & \textbf{Hex} & \textbf{Usage} \
+\hline
+Background & #0A0A0A & Main page background, dark sections \
+\hline
+Accent Red & #D32F2F & Primary CTA, hover states, highlights \
+\hline
+Text Primary & #F5F5F5 & Main body text, headings on dark background \
+\hline
+Text Secondary & #A7A9A9 & Supporting text, captions, metadata \
+\hline
+\end{tabular}
+\end{table}
+
+Secondary Colors
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Name} & \textbf{Hex} & \textbf{Usage} \
+\hline
+Surface & #1A1A1A & Cards, elevated surfaces, sections \
+\hline
+Border & #2A2A2A & Dividers, card borders, subtle separators \
+\hline
+Success Green & #25D366 & WhatsApp button (sticky), success states \
+\hline
+\end{tabular}
+\end{table}
+
+Color Application Rules
+Dark Background Strategy:
+
+Main page background: #0A0A0A (near black)
+
+Alternating sections can use #1A1A1A for subtle contrast
+
+Never pure black #000000 (too harsh on eyes)
+
+Accent Red Usage:
+
+Primary CTA buttons (Connect on WhatsApp in Hero, Final CTA)
+
+Hover states on interactive elements
+
+Underlines, highlights, active states
+
+Timeline progress indicators
+
+FAQ accordion active/hover states
+
+Never use for large background areas (overwhelming)
+
+Text Hierarchy:
+
+Headings: #F5F5F5 (near white, maximum readability)
+
+Body text: #F5F5F5
+
+Secondary text (captions, metadata): #A7A9A9 (70% opacity white)
+
+Links: Start #F5F5F5, hover to #D32F2F
+
+Accessibility:
+
+Background #0A0A0A + Text #F5F5F5 = 19.37:1 contrast ratio (AAA compliant)
+
+Accent #D32F2F on #0A0A0A = 5.51:1 contrast ratio (AA compliant for large text)
+
+Ensure all interactive elements meet WCAG AA minimum (4.5:1 for normal text, 3:1 for large text)
+
+4. Typography
+Font Stack
+Heading Font: Druk Wide Bold (or free alternative: Clash Display)
+\begin{itemize}
+\item Usage: Hero headline, section headings (H1, H2)
+\item Weight: Bold (700)
+\item Character: Wide, impactful, modern, attention-grabbing
+\item Licensing: Purchase Druk Wide (₹2000-5000) or use Clash Display (free)
+\end{itemize}
+
+Body Font: Space Grotesk (Google Fonts, free)
+\begin{itemize}
+\item Usage: All body text, subheadings (H3-H6), UI text, buttons
+\item Weights: Regular (400), Medium (500), Bold (700)
+\item Character: Clean, modern, geometric, highly readable
+\item Licensing: Free via Google Fonts
+\end{itemize}
+
+Typography Scale
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Element} & \textbf{Size (Desktop)} & \textbf{Size (Mobile)} & \textbf{Font/Weight} \
+\hline
+Hero H1 & 72px & 40px & Druk Wide Bold \
+\hline
+Section H2 & 48px & 32px & Druk Wide Bold \
+\hline
+Subsection H3 & 32px & 24px & Space Grotesk Bold \
+\hline
+Body Large & 20px & 18px & Space Grotesk Regular \
+\hline
+Body Default & 16px & 16px & Space Grotesk Regular \
+\hline
+Body Small & 14px & 14px & Space Grotesk Regular \
+\hline
+Button Text & 16px & 16px & Space Grotesk Medium \
+\hline
+Caption & 12px & 12px & Space Grotesk Regular \
+\hline
+\end{tabular}
+\end{table}
+
+Typography Rules
+Line Height:
+
+Headings: 1.1 - 1.2 (tight for impact)
+
+Body text: 1.6 - 1.8 (spacious for readability)
+
+Buttons: 1.0 (exact height control)
+
+Letter Spacing:
+
+Hero H1: -0.02em (slight tightening for Druk Wide)
+
+Section H2: -0.01em
+
+Body text: 0 (default)
+
+All caps text: 0.05em (slight loosening)
+
+Font Loading:
+
+Use next/font for optimal loading
+
+Display swap strategy (show fallback immediately, swap when custom font loads)
+
+Fallback stack: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif
+
+5. Spacing System
+Spacing Scale (8px Base Grid)
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Token} & \textbf{Value} & \textbf{Usage} \
+\hline
+space-1 & 8px & Tight spacing, icon gaps \
+\hline
+space-2 & 16px & Small gaps between related elements \
+\hline
+space-3 & 24px & Default spacing between elements \
+\hline
+space-4 & 32px & Spacing between groups \
+\hline
+space-5 & 48px & Section padding (mobile) \
+\hline
+space-6 & 64px & Section padding (tablet) \
+\hline
+space-7 & 96px & Section padding (desktop) \
+\hline
+space-8 & 120px & Large section padding, viewport gaps \
+\hline
+\end{tabular}
+\end{table}
+
+Spacing Application Rules
+Section Padding:
+
+Desktop: 120px top/bottom (space-8)
+
+Tablet: 80px top/bottom
+
+Mobile: 64px top/bottom (space-6)
+
+Container Max Width:
+
+Desktop: 1200px centered
+
+Tablet: 768px centered
+
+Mobile: 100% with 24px side padding
+
+Content Spacing:
+
+Between heading and body text: 24px (space-3)
+
+Between paragraphs: 16px (space-2)
+
+Between sections within viewport: 48px (space-5)
+
+Card/Component Padding:
+
+Desktop: 32px (space-4)
+
+Mobile: 24px (space-3)
+
+Whitespace Philosophy:
+
+Always err on side of more space, not less
+
+Negative space is a design element (samurai aesthetic principle)
+
+Breathing room makes content feel premium and easier to digest
+
+6. Layout and Grid
+Grid System
+Desktop (1200px container):
+
+12-column grid
+
+Gutter: 32px
+
+Outer margin: Auto-centered
+
+Tablet (768px container):
+
+12-column grid (narrower)
+
+Gutter: 24px
+
+Outer margin: 32px
+
+Mobile (100% width):
+
+Single column or 4-column grid for simple layouts
+
+Gutter: 16px
+
+Outer margin: 24px
+
+Responsive Breakpoints
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Breakpoint} & \textbf{Width} \
+\hline
+Mobile & 320px - 767px \
+\hline
+Tablet & 768px - 1023px \
+\hline
+Desktop & 1024px+ \
+\hline
+Large Desktop & 1440px+ \
+\hline
+\end{tabular}
+\end{table}
+
+Layout Patterns
+Hero Section:
+
+Full viewport height (100vh)
+
+Centered content, max-width 800px
+
+Spline 3D background covering entire viewport
+
+Two-Column Sections (About):
+
+Desktop: 50/50 split or 60/40
+
+Tablet: 50/50
+
+Mobile: Stack vertically (100%)
+
+Grid Sections (Explore, Portfolio):
+
+Desktop: 2x2 or 3-column grid
+
+Tablet: 2-column
+
+Mobile: 1-column (stack)
+
+Timeline (How It Works):
+
+Desktop: Horizontal timeline
+
+Mobile: Vertical timeline with side connectors
+
+7. Section-by-Section Design Specifications
+Section 1: Hero (Viewport 1)
+Layout:
+
+Full viewport height (100vh)
+
+Centered content vertically and horizontally
+
+Spline 3D background (abstract geometric shape, dark/red tones)
+
+Dark grain texture overlay (10-15% opacity) for depth
+
+Content:
+
+H1: "Modernity Built on Bedrock" - Druk Wide Bold, 72px (desktop), centered
+
+Subheadline: "Beautiful websites for local businesses. Built by students who care. Delivered in weeks, not months." - Space Grotesk, 20px, #A7A9A9, centered, max-width 600px
+
+Primary CTA: Red button #D32F2F, white text, 56px height, 200px min-width, rounded corners (8px), centered below subheadline (48px gap)
+
+Button text: "Connect on WhatsApp"
+
+Hover: Darken to #B71C1C, slight scale (1.05x)
+
+Scroll Indicator: Down arrow icon, #A7A9A9, subtle bounce animation, positioned bottom center (40px from bottom)
+
+Animation:
+
+Hero text fades in + slides up on page load (0.8s ease-out)
+
+Spline 3D responds to mouse movement (parallax effect, subtle)
+
+CTA button pulse animation (subtle scale 1.0 → 1.02 → 1.0, 2s loop)
+
+Mobile Adjustments:
+
+H1: 40px
+
+Subheadline: 18px
+
+CTA: 48px height, full-width with side padding
+
+Spline 3D: Fallback to static gradient background if performance issues
+
+Section 2: Problems (Viewport 2)
+Layout:
+
+Background: #0A0A0A (dark)
+
+Container: 1200px max-width, centered
+
+Padding: 120px top/bottom (desktop)
+
+Content:
+
+Section H2: "The Problem with Traditional Agencies" - Druk Wide Bold, 48px, centered, 24px bottom margin
+
+BubbleMenu Component: 4 floating bubbles in organic scatter layout
+
+Bubble 1: 💸 "Overpriced" - Top-left area
+
+Bubble 2: 📱 "Outdated Designs" - Top-right area
+
+Bubble 3: 📵 "No Mobile Focus" - Bottom-left area
+
+Bubble 4: 📉 "No Local Reach" - Bottom-right area
+
+Each bubble: 120px diameter, #1A1A1A background, white emoji + text, hover shows tooltip with expanded description
+
+GSAP float animation (slow vertical drift, 3-5s loop per bubble)
+
+Hover: Scale 1.1x, red border #D32F2F, tooltip fades in
+
+Before/After Slider: Below bubbles, 48px gap
+
+Left: Outdated website screenshot (cluttered, non-responsive mockup)
+
+Right: Modern TENET website screenshot (clean, spacious mockup)
+
+Draggable handle in center, red accent #D32F2F
+
+Width: 800px max, responsive scaling
+
+Animation:
+
+Bubbles fade in + float on scroll into view
+
+Before/After slider handle pulses on first view (hint to drag)
+
+Mobile:
+
+BubbleMenu: 2x2 grid instead of organic scatter (easier touch targets)
+
+Before/After: Full-width, reduced height
+
+Section 3: Explore (Services/Offer) (Viewport 3)
+Layout:
+
+Background: #1A1A1A (slightly lighter for contrast with Problems section)
+
+Container: 1200px max-width
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "What You Get with TENET" - Druk Wide Bold, 48px, centered, 48px bottom margin
+
+Feature Grid: 2x2 grid (desktop), gap 32px
+
+Card 1: "4-5 Page Website" + icon + description
+
+Card 2: "100% Mobile Responsive" + icon + description
+
+Card 3: "WhatsApp Integration" + icon + description
+
+Card 4: "Fast Delivery (2-3 weeks)" + icon + description
+
+Card style: #0A0A0A background, 32px padding, 8px border-radius, border: 2px solid #2A2A2A
+
+Hover: Border changes to #D32F2F, card lifts (4px translate up), shadow appears
+
+Mockup Screenshots: Below grid, 64px gap
+
+3 flat device mockups showing gym/salon/clinic examples
+
+Horizontal layout, equal width, 24px gap between
+
+Style: Subtle shadow, slight perspective tilt for depth
+
+Animation:
+
+Cards fade in + slide up sequentially on scroll (stagger 0.1s between cards)
+
+Mockups fade in after cards
+
+Mobile:
+
+Grid: 1 column (stack vertically)
+
+Mockups: Stack vertically with 16px gap
+
+Section 4: How It Works (Process Timeline) (Viewport 4)
+Layout:
+
+Background: #0A0A0A
+
+Container: 1200px max-width
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "Simple Process, Fast Results" - Druk Wide Bold, 48px, centered, 64px bottom margin
+
+Timeline (Desktop): Horizontal timeline with 4 steps
+
+Connector line: Horizontal, #2A2A2A, 4px height, runs across steps
+
+Progress bar: Red #D32F2F, animates left-to-right on scroll (fills as user scrolls through section)
+
+Step 1: "Connect via WhatsApp"
+
+Icon: Chat bubble icon, 48px, #D32F2F
+
+Red circle: 64px diameter, #D32F2F background, white number "1"
+
+Title: Space Grotesk Bold, 20px
+
+Description: Space Grotesk Regular, 16px, #A7A9A9, max-width 200px
+
+Step 2: "Choose Template"
+
+Step 3: "Send Content"
+
+Step 4: "Launch"
+
+Layout: Steps equally spaced, circle on timeline, icon above, text below
+
+Animation:
+
+Timeline fades in on scroll
+
+Progress bar fills left-to-right using Framer Motion scroll progress
+
+Steps fade in sequentially (0.15s stagger)
+
+Mobile:
+
+Vertical timeline (left-aligned connector)
+
+Steps stack vertically
+
+Connector line runs down left side
+
+Section 5: Trusted By (Testimonials) (Viewport 5)
+Layout:
+
+Background: #1A1A1A
+
+Container: 1200px max-width
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "What Our Clients Say" - Druk Wide Bold, 48px, centered, 64px bottom margin
+
+BounceCards Component: 4 testimonial cards with elastic entrance animation
+
+Card style: #0A0A0A background, 32px padding, 8px border-radius, border: 2px solid #2A2A2A
+
+Layout: Stacked with slight rotation (-2°, 0°, +1°, -1°) for organic feel
+
+Spacing: Overlapping by 40px (cards cascade downward)
+
+Card content:
+
+Quote text: Space Grotesk Regular, 16px, #F5F5F5, italic
+
+Star rating: 5 stars, #D32F2F (filled), 16px size
+
+Client name: Space Grotesk Bold, 14px
+
+Business name: Space Grotesk Regular, 14px, #A7A9A9
+
+Photo: 48px circular avatar (if available)
+
+Animation:
+
+Cards bounce in one-by-one using React Spring physics (elastic easing)
+
+Entrance: Scale 0 → 1.05 → 1.0, rotate to final position
+
+Hover: Lift slightly (8px translate up), increase z-index to front
+
+Mobile:
+
+Cards: Full-width, no rotation, stack vertically with 24px gap
+
+Simpler entrance (fade + slide, no bounce for performance)
+
+Section 6: Portfolio (Examples) (Viewport 6)
+Layout:
+
+Background: #0A0A0A
+
+Container: 1200px max-width
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "Our Work" - Druk Wide Bold, 48px, centered, 64px bottom margin
+
+ChromaGrid Component: 5 project cards with magnetic cursor effect (desktop)
+
+Grid layout: 3 cards top row (varying widths), 2 cards bottom row
+
+Card style: #1A1A1A background, screenshot image, red gradient overlay on hover
+
+Hover state:
+
+Red gradient overlay: linear-gradient(135deg, rgba(211, 47, 47, 0.8), rgba(183, 28, 28, 0.6))
+
+Magnetic effect: Card follows cursor within 100px radius (GSAP magnetic attraction)
+
+Other cards: Fade to 0.6 opacity
+
+Text overlay appears: Project title + business type
+
+Projects:
+
+Card 1: Gym website
+
+Card 2: Salon website
+
+Card 3: Clinic website
+
+Card 4: Restaurant website
+
+Card 5: Hotel website
+
+Animation:
+
+Grid fades in on scroll
+
+GSAP magnetic cursor effect on desktop (disabled on mobile)
+
+Hover gradient fades in smoothly (0.3s)
+
+Mobile:
+
+Standard grid (no magnetic effect)
+
+1-column layout (stack)
+
+Tap to reveal gradient overlay + details
+
+Section 7: About Us (Viewport 7)
+Layout:
+
+Background: #1A1A1A
+
+Container: 1200px max-width
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "Built by Students, for Local Businesses" - Druk Wide Bold, 48px, centered, 64px bottom margin
+
+Two-Column Layout (Desktop):
+
+Left column (60% width): Story text
+
+Heading: Space Grotesk Bold, 24px
+
+Body: Space Grotesk Regular, 16px, line-height 1.8, #F5F5F5
+
+Content: Student team story, Bijapur focus, mission statement (200-300 words)
+
+Right column (40% width): Team photo
+
+Image: Team group photo or individual headshots grid
+
+Style: Subtle border #2A2A2A, 8px border-radius, shadow
+
+Aspect ratio: 4:3 or square
+
+Trust Badges: Below two-column, centered, horizontal layout
+
+Badge 1: "100% Satisfaction Guarantee"
+
+Badge 2: "Local Support"
+
+Badge 3: "Fast Response Times"
+
+Style: Small icons + text, #A7A9A9, minimal design
+
+Animation:
+
+Text slides in from left, photo slides in from right on scroll
+
+Trust badges fade in after main content
+
+Mobile:
+
+Stack vertically (story text above photo)
+
+Trust badges: Stack or 2-column grid
+
+Section 8: FAQ (Viewport 8)
+Layout:
+
+Background: #0A0A0A
+
+Container: 800px max-width (narrower for readability)
+
+Padding: 120px top/bottom
+
+Content:
+
+Section H2: "Frequently Asked Questions" - Druk Wide Bold, 48px, centered, 64px bottom margin
+
+Accordion Component (shadcn/ui):
+
+8 questions (from App Flow doc)
+
+Accordion item style:
+
+Background: #1A1A1A (closed), #0A0A0A (open)
+
+Border: 2px solid #2A2A2A, changes to #D32F2F on hover/active
+
+Padding: 24px
+
+Border-radius: 8px
+
+Gap between items: 16px
+
+Question text: Space Grotesk Bold, 18px, #F5F5F5
+
+Answer text: Space Grotesk Regular, 16px, #A7A9A9, line-height 1.6
+
+Icon: Chevron down, rotates 180° when open, #D32F2F when active
+
+Animation:
+
+Smooth accordion expand/collapse (0.3s ease)
+
+Only one question open at a time
+
+Hover: Border color changes to red
+
+Mobile:
+
+Full-width accordion
+
+Slightly smaller text (16px question, 14px answer)
+
+Section 9: Final CTA (Viewport 9)
+Layout:
+
+Full-width section
+
+Background: linear-gradient(135deg, #D32F2F 0%, #B71C1C 100%) (red gradient)
+
+Padding: 120px top/bottom (desktop), 80px top/bottom (mobile)
+
+Content:
+
+Headline: "Ready to Grow Your Business Online?" - Druk Wide Bold, 56px (desktop), 36px (mobile), white text, centered
+
+Subheadline: "Get a modern, mobile-friendly website in 2-3 weeks. Connect with us today." - Space Grotesk Regular, 20px (desktop), 18px (mobile), white text with 80% opacity, centered, max-width 700px, 24px top margin
+
+Primary CTA: Giant white button
+
+Size: 64px height (desktop), 200px min-width
+
+Style: White background #FFFFFF, red text #D32F2F, 8px border-radius
+
+Text: "Connect on WhatsApp" - Space Grotesk Medium, 18px
+
+Hover: Slight scale (1.05x), subtle shadow
+
+Positioned: Centered, 48px below subheadline
+
+Footer Elements (Below CTA, 64px gap):
+
+TENET logo (if exists) or text logo
+
+Copyright: "© 2026 TENET. Built with care in Bijapur." - Space Grotesk Regular, 14px, white with 60% opacity
+
+Optional: Social media icons (if applicable)
+
+Animation:
+
+Section fades in on scroll
+
+CTA button subtle pulse (scale 1.0 → 1.02 → 1.0, 2s loop)
+
+Mobile:
+
+Headline: 36px
+
+Subheadline: 18px
+
+CTA: Full-width with 24px side padding
+
+Sticky WhatsApp Button (Global, Mobile Only)
+Design:
+
+Position: Fixed, bottom-right corner, 24px from edges
+
+Size: 56px diameter circle
+
+Background: WhatsApp green #25D366
+
+Icon: WhatsApp logo, white, 28px
+
+Shadow: Strong shadow for elevation (0 4px 12px rgba(0,0,0,0.3))
+
+Behavior:
+
+Appears after user scrolls past Hero section (100vh)
+
+Entrance: Scale from 0 → 1, bounce effect
+
+Hover: Scale 1.1x
+
+Pulse animation: Subtle scale 1.0 → 1.05 → 1.0, 2s loop (draws attention)
+
+Mobile Only:
+
+Desktop: Hidden (users can use main CTAs)
+
+Mobile: Always visible after Hero scroll for easy access
+
+8. Interactive Component Specifications
+BubbleMenu (Problems Section)
+Visual:
+
+4 bubbles, 120px diameter each
+
+Background: #1A1A1A
+
+Border: 2px solid #2A2A2A
+
+Content: Centered emoji (32px) + text (14px, Space Grotesk Medium)
+
+Tooltip: Appears on hover, #0A0A0A background, white text, 200px width, arrow pointing to bubble
+
+Interaction:
+
+Desktop: Hover to show tooltip
+
+Mobile: Tap to show tooltip (tooltip dismisses on tap outside)
+
+Float animation: GSAP, slow vertical drift (3-5s loop), each bubble different timing for organic feel
+
+Technical:
+
+Use GSAP for float animation
+
+Positioned using CSS Grid with organic offsets
+
+Mobile: Switch to 2x2 grid for touch-friendly layout
+
+BounceCards (Trusted By Section)
+Visual:
+
+Cards: #0A0A0A background, 32px padding, 2px border #2A2A2A
+
+Size: 400px width (desktop), full-width (mobile)
+
+Rotation: Slight tilt (-2°, 0°, +1°, -1°) for visual interest
+
+Overlap: Cards cascade downward with 40px overlap
+
+Interaction:
+
+Entrance: React Spring elastic animation (scale 0 → 1.05 → 1.0)
+
+Hover: Lift to front (z-index increase), 8px translate up, scale 1.02x
+
+Reading order maintained despite overlap (z-index increases on hover)
+
+Technical:
+
+React Spring for physics-based bounce
+
+CSS transforms for rotation and overlap
+
+Mobile: Remove rotation, stack vertically with 24px gap
+
+ChromaGrid (Portfolio Section)
+Visual:
+
+Grid of 5 cards, varying sizes
+
+Card base: #1A1A1A, contains screenshot image
+
+Hover overlay: Red gradient linear-gradient(135deg, rgba(211, 47, 47, 0.8), rgba(183, 28, 28, 0.6))
+
+Text overlay (on hover): White text, project title + business type, centered
+
+Interaction:
+
+Desktop: Magnetic cursor effect
+
+When cursor within 100px of card center, card moves toward cursor (max 20px movement)
+
+Uses GSAP for smooth magnetic attraction
+
+Other cards fade to 0.6 opacity
+
+Mobile: Tap to reveal overlay (no magnetic effect)
+
+Technical:
+
+GSAP for magnetic effect (track mouse position, calculate distance, apply transform)
+
+CSS Grid for layout
+
+Mobile: Disable magnetic effect, use simple tap-to-reveal
+
+Before/After Slider (Problems Section)
+Visual:
+
+Container: 800px max-width, 500px height
+
+Left image: Outdated website mockup (cluttered, old design)
+
+Right image: Modern TENET website mockup (clean, spacious)
+
+Divider handle: Vertical line, white, 4px width, red circle grip (48px diameter) in center
+
+Interaction:
+
+Desktop: Draggable handle (mouse drag)
+
+Mobile: Draggable handle (touch drag)
+
+Initial position: 50% (middle)
+
+Smooth drag using mouse/touch events
+
+Technical:
+
+Use react-compare-image library or custom implementation
+
+Clipping masks to reveal left/right images
+
+Touch and mouse event handlers for drag
+
+9. Animation Guidelines
+Animation Principles
+\begin{itemize}
+\item Purpose: Every animation serves a purpose (guide attention, provide feedback, delight)
+\item Subtlety: Prefer subtle over flashy (aligns with minimal aesthetic)
+\item Performance: 60fps on all devices, use CSS transforms and opacity (GPU-accelerated)
+\item Duration: Short and snappy (0.3-0.8s for most animations)
+\item Easing: Natural easing curves (ease-out for entrances, ease-in for exits, ease-in-out for transitions)
+\end{itemize}
+
+Animation Library Usage
+Framer Motion (Primary):
+
+Scroll-triggered animations (section fade-ins, timeline progress)
+
+Page transitions
+
+Simple hover states
+
+Gesture support (drag, tap)
+
+GSAP (Advanced):
+
+Magnetic cursor effect (ChromaGrid)
+
+Complex timeline animations (How It Works timeline)
+
+Float animations (BubbleMenu)
+
+Scroll-linked animations (progress bars)
+
+React Spring (Physics):
+
+BounceCards elastic entrance
+
+Natural spring-based micro-interactions
+
+Common Animation Patterns
+Section Fade-In on Scroll:
+
+javascript
+// Framer Motion
+<motion.section
+  initial={{ opacity: 0, y: 50 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: 'easeOut' }}
+  viewport={{ once: true, margin: '-100px' }}
+>
+Button Hover:
+
+css
+.btn-primary {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.btn-primary:hover {
+  transform: scale(1.05);
+  background-color: #B71C1C;
+}
+Scroll Progress Bar:
+
+javascript
+// Framer Motion + GSAP ScrollTrigger
+const { scrollYProgress } = useScroll();
+<motion.div style={{ scaleX: scrollYProgress }} />
+10. Responsive Design Strategy
+Mobile-First Approach
+\begin{itemize}
+\item Design for mobile (320px-767px) first
+\item Enhance for tablet (768px-1023px)
+\item Optimize for desktop (1024px+)
+\end{itemize}
+
+Key Mobile Adaptations
+Typography:
+
+Reduce heading sizes (50-60% of desktop size)
+
+Maintain body text readability (minimum 16px)
+
+Spacing:
+
+Reduce section padding (64px vs 120px desktop)
+
+Tighter component spacing (16px vs 32px)
+
+Layout:
+
+Stack multi-column layouts vertically
+
+Full-width containers with side padding (24px)
+
+Interactions:
+
+Replace hover states with tap states
+
+Disable complex animations (magnetic cursor, etc.)
+
+Increase touch target sizes (minimum 44px height)
+
+Images:
+
+Use responsive images (srcset for different resolutions)
+
+Compress heavily for mobile bandwidth
+
+Lazy load below-fold images
+
+11. Accessibility Requirements
+WCAG 2.1 Level AA Compliance
+Color Contrast:
+
+All text meets minimum 4.5:1 contrast ratio (normal text)
+
+Large text (18px+, 14px+ bold) meets 3:1 contrast ratio
+
+Interactive elements clearly distinguishable
+
+Keyboard Navigation:
+
+All interactive elements accessible via keyboard (Tab, Enter, Space)
+
+Focus states clearly visible (red outline #D32F2F, 2px)
+
+Logical tab order following visual flow
+
+Screen Readers:
+
+Proper heading hierarchy (h1 → h2 → h3, no skipping)
+
+Alt text for all images (descriptive, concise)
+
+ARIA labels for interactive components without text (icons, sliders)
+
+Landmark regions (header, nav, main, footer) properly marked
+
+Animations:
+
+Respect prefers-reduced-motion media query (disable animations for users who prefer reduced motion)
+
+No auto-playing video/animation with sound
+
+Animations enhance but not required for functionality
+
+Forms and Inputs:
+
+WhatsApp button is anchor link (no form submission issues)
+
+Focus indicators on all interactive elements
+
+12. Asset Requirements
+Images Needed
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Asset} & \textbf{Specifications} \
+\hline
+Spline 3D Scene & Export from Spline, .splinecode format \
+\hline
+Hero Grain Texture & 1920x1080px, PNG, 10-15% opacity overlay \
+\hline
+Before Image (Outdated) & 800x500px, screenshot mockup \
+\hline
+After Image (Modern) & 800x500px, screenshot mockup \
+\hline
+Gym Website Mockup & 1200x800px, portfolio screenshot \
+\hline
+Salon Website Mockup & 1200x800px, portfolio screenshot \
+\hline
+Clinic Website Mockup & 1200x800px, portfolio screenshot \
+\hline
+Restaurant Mockup & 1200x800px, portfolio screenshot \
+\hline
+Hotel Website Mockup & 1200x800px, portfolio screenshot \
+\hline
+Team Photo & 800x600px, JPG, group or individual shots \
+\hline
+Client Photos (4) & 96x96px, circular crop, headshots \
+\hline
+\end{tabular}
+\end{table}
+
+Icons Needed
+WhatsApp icon (for CTA buttons and sticky button)
+
+Chat bubble icon (How It Works, Step 1)
+
+Template/grid icon (How It Works, Step 2)
+
+Upload icon (How It Works, Step 3)
+
+Rocket/launch icon (How It Works, Step 4)
+
+Star icons (testimonials, 5-star ratings)
+
+Chevron down icon (FAQ accordion)
+
+Down arrow icon (Hero scroll indicator)
+
+Trust badge icons (3 icons for About section)
+
+Source: React Icons library (consistent sizing, customizable)
+
+13. Performance Budget
+Page Load Targets
+\begin{itemize}
+\item Initial Load (3G): Under 3 seconds
+\item First Contentful Paint: Under 1.5 seconds
+\item Largest Contentful Paint: Under 2.5 seconds
+\item Time to Interactive: Under 3.5 seconds
+\end{itemize}
+
+Asset Size Limits
+\begin{itemize}
+\item Total Page Weight: Under 2MB (all assets)
+\item JavaScript Bundle: Under 200KB (gzipped)
+\item CSS: Under 50KB (gzipped)
+\item Images (total): Under 1.5MB (with lazy loading)
+\item Fonts: Under 100KB (WOFF2 format)
+\end{itemize}
+
+Optimization Techniques
+Compress images to WebP format (30-50% smaller than PNG/JPG)
+
+Lazy load images below fold
+
+Code splitting for heavy components (Spline, ChromaGrid)
+
+Tree-shake unused CSS and JavaScript
+
+Use next/image for automatic optimization
+
+CDN delivery via Vercel Edge Network
+
+14. Design System Summary (Quick Reference)
+Colors
+Background: #0A0A0A
+
+Accent: #D32F2F
+
+Text: #F5F5F5
+
+Secondary Text: #A7A9A9
+
+Typography
+Headings: Druk Wide Bold (or Clash Display)
+
+Body: Space Grotesk
+
+Scale: 72px → 48px → 32px → 20px → 16px → 14px → 12px
+
+Spacing
+Base: 8px grid
+
+Section Padding: 120px (desktop), 64px (mobile)
+
+Component Gaps: 32px (desktop), 16px (mobile)
+
+Border Radius
+Buttons: 8px
+
+Cards: 8px
+
+Images: 8px
+
+Shadows
+Cards: 0 4px 12px rgba(0, 0, 0, 0.2)
+
+Elevated: 0 8px 24px rgba(0, 0, 0, 0.3)
+
+Animation Timing
+Fast: 0.2s
+
+Standard: 0.3s
+
+Slow: 0.6-0.8s
+
+Document Approval
+Created by: TENET Team
+Date: January 30, 2026
+Status: Approved and locked for v1
+
+This Design Document serves as the complete visual specification for building the TENET Landing Website v1, ensuring consistency and quality across all design decisions.
