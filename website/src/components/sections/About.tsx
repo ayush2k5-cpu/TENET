@@ -14,10 +14,28 @@ export default function About() {
     return (
         <section
             id="about"
-            className="section-padding"
-            style={{ background: "var(--color-surface)" }}
+            className="section-padding relative overflow-hidden"
+            style={{
+                background: `linear-gradient(180deg, #1a1a1a 0%, #222222 50%, #1a1a1a 100%)`,
+            }}
         >
-            <div className="container-custom">
+            {/* Subtle texture overlay */}
+            <div
+                className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+                }}
+            />
+
+            {/* Soft gradient accent */}
+            <div
+                className="absolute top-0 right-0 w-[50%] h-[60%] pointer-events-none"
+                style={{
+                    background: `radial-gradient(ellipse 80% 80% at 100% 0%, rgba(211, 47, 47, 0.06) 0%, transparent 60%)`,
+                }}
+            />
+
+            <div className="container-custom relative z-10">
                 {/* Section Heading */}
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}
@@ -27,7 +45,7 @@ export default function About() {
                     className="text-center mb-16"
                     style={{
                         fontFamily: "'Clash Display', Impact, sans-serif",
-                        color: "var(--color-text-primary)",
+                        color: "#ffffff",
                     }}
                 >
                     {ABOUT_CONTENT.headline}
@@ -45,13 +63,13 @@ export default function About() {
                     >
                         <h3
                             className="text-xl md:text-2xl font-bold mb-4"
-                            style={{ color: "var(--color-text-primary)" }}
+                            style={{ color: "#ffffff" }}
                         >
                             Our Story
                         </h3>
                         <div
                             className="space-y-4 text-base leading-relaxed"
-                            style={{ color: "var(--color-text-secondary)" }}
+                            style={{ color: "rgba(255, 255, 255, 0.8)" }}
                         >
                             {ABOUT_CONTENT.story.split("\n\n").map((paragraph, index) => (
                                 <p key={index}>{paragraph}</p>
@@ -68,22 +86,23 @@ export default function About() {
                         className="md:col-span-2"
                     >
                         <div
-                            className="aspect-square rounded-lg flex flex-col items-center justify-center"
+                            className="aspect-square rounded-2xl flex flex-col items-center justify-center backdrop-blur-md"
                             style={{
-                                background: "var(--color-background)",
-                                border: "2px solid var(--color-border)",
+                                background: "rgba(255, 255, 255, 0.6)",
+                                border: "1px solid rgba(0, 0, 0, 0.08)",
+                                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.06)",
                             }}
                         >
                             <span className="text-6xl mb-4">👥</span>
                             <span
                                 className="text-sm font-medium"
-                                style={{ color: "var(--color-text-secondary)" }}
+                                style={{ color: "#ffffff" }}
                             >
                                 TENET Team
                             </span>
                             <span
                                 className="text-xs mt-1"
-                                style={{ color: "var(--color-text-secondary)" }}
+                                style={{ color: "rgba(255, 255, 255, 0.6)" }}
                             >
                                 Bijapur, Karnataka
                             </span>
@@ -113,11 +132,11 @@ export default function About() {
                                 >
                                     <IconComponent
                                         className="text-xl"
-                                        style={{ color: "var(--color-accent)" }}
+                                        style={{ color: "#D32F2F" }}
                                     />
                                     <span
                                         className="text-sm font-medium"
-                                        style={{ color: "var(--color-text-secondary)" }}
+                                        style={{ color: "rgba(255, 255, 255, 0.8)" }}
                                     >
                                         {badge.text}
                                     </span>

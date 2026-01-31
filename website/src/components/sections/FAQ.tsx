@@ -15,10 +15,28 @@ export default function FAQ() {
     return (
         <section
             id="faq"
-            className="section-padding"
-            style={{ background: "var(--color-background)" }}
+            className="section-padding relative overflow-hidden"
+            style={{
+                background: `linear-gradient(180deg, #f0f0eb 0%, #f5f5f0 50%, #f0f0eb 100%)`,
+            }}
         >
-            <div className="container-custom max-w-3xl">
+            {/* Subtle texture overlay */}
+            <div
+                className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+                }}
+            />
+
+            {/* Soft gradient accent */}
+            <div
+                className="absolute top-0 left-0 w-[50%] h-[50%] pointer-events-none"
+                style={{
+                    background: `radial-gradient(ellipse 80% 80% at 0% 0%, rgba(211, 47, 47, 0.05) 0%, transparent 60%)`,
+                }}
+            />
+
+            <div className="container-custom max-w-3xl relative z-10">
                 {/* Section Heading */}
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}
@@ -28,7 +46,7 @@ export default function FAQ() {
                     className="text-center mb-16"
                     style={{
                         fontFamily: "'Clash Display', Impact, sans-serif",
-                        color: "var(--color-text-primary)",
+                        color: "#1a1a1a",
                     }}
                 >
                     Frequently Asked Questions
@@ -45,28 +63,18 @@ export default function FAQ() {
                             transition={{ duration: 0.4, delay: index * 0.05 }}
                         >
                             <div
-                                className="rounded-lg overflow-hidden transition-colors duration-300"
+                                className="rounded-2xl overflow-hidden transition-all duration-300 backdrop-blur-md"
                                 style={{
-                                    background:
-                                        openIndex === index
-                                            ? "var(--color-background)"
-                                            : "var(--color-surface)",
-                                    border: `2px solid ${openIndex === index
-                                            ? "var(--color-accent)"
-                                            : "var(--color-border)"
+                                    background: openIndex === index
+                                        ? "rgba(255, 255, 255, 0.9)"
+                                        : "rgba(255, 255, 255, 0.6)",
+                                    border: `1px solid ${openIndex === index
+                                        ? "#D32F2F"
+                                        : "rgba(0, 0, 0, 0.08)"
                                         }`,
-                                }}
-                                onMouseEnter={(e) => {
-                                    if (openIndex !== index) {
-                                        (e.currentTarget as HTMLElement).style.borderColor =
-                                            "var(--color-accent)";
-                                    }
-                                }}
-                                onMouseLeave={(e) => {
-                                    if (openIndex !== index) {
-                                        (e.currentTarget as HTMLElement).style.borderColor =
-                                            "var(--color-border)";
-                                    }
+                                    boxShadow: openIndex === index
+                                        ? "0 8px 32px rgba(211, 47, 47, 0.1)"
+                                        : "0 4px 16px rgba(0, 0, 0, 0.04)",
                                 }}
                             >
                                 {/* Question */}
@@ -76,7 +84,7 @@ export default function FAQ() {
                                 >
                                     <span
                                         className="font-bold text-base md:text-lg pr-4"
-                                        style={{ color: "var(--color-text-primary)" }}
+                                        style={{ color: "#1a1a1a" }}
                                     >
                                         {item.question}
                                     </span>
@@ -88,10 +96,9 @@ export default function FAQ() {
                                         <HiChevronDown
                                             className="text-xl"
                                             style={{
-                                                color:
-                                                    openIndex === index
-                                                        ? "var(--color-accent)"
-                                                        : "var(--color-text-secondary)",
+                                                color: openIndex === index
+                                                    ? "#D32F2F"
+                                                    : "#666",
                                             }}
                                         />
                                     </motion.span>
@@ -109,7 +116,7 @@ export default function FAQ() {
                                         >
                                             <div
                                                 className="px-5 md:px-6 pb-5 md:pb-6"
-                                                style={{ color: "var(--color-text-secondary)" }}
+                                                style={{ color: "#555" }}
                                             >
                                                 <p className="text-sm md:text-base leading-relaxed">
                                                     {item.answer}

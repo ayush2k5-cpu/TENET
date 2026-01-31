@@ -197,29 +197,14 @@ Our mission is simple:"Your business has the legacy; we simply provide the platf
 // FAQ Items
 export const FAQ_ITEMS = [
     {
-        question: "How much does a website cost?",
-        answer:
-            "Our pricing is transparent and affordable. A typical 4-5 page website starts at ₹8,000-15,000, depending on features and complexity. Contact us for a custom quote.",
-    },
-    {
-        question: "How long does it take to build a website?",
-        answer:
-            "Most websites are completed in 2-3 weeks from the time we receive all your content (photos, text, branding). Rush delivery is available if needed.",
-    },
-    {
         question: "Do I need to provide content?",
         answer:
-            "Yes, you'll need to provide photos of your business, service descriptions, and contact information. We'll guide you on exactly what's needed.",
+            "Yes, if you require a custom design, you'll need to provide photos of your business, service descriptions, and contact information. We'll guide you on exactly what's needed.",
     },
     {
         question: "Will my website work on mobile phones?",
         answer:
             "Absolutely! All our websites are 100% mobile responsive. They look and work great on phones, tablets, and desktop computers.",
-    },
-    {
-        question: "What about website hosting?",
-        answer:
-            "We can help you set up affordable hosting (typically ₹2,000-4,000/year) or deploy on free platforms like Vercel. We'll recommend the best option for your needs.",
     },
     {
         question: "Can I update the website myself?",
@@ -234,7 +219,7 @@ export const FAQ_ITEMS = [
     {
         question: "What if I'm not satisfied with the design?",
         answer:
-            "We include 2 rounds of revisions in every project. If you're still not happy, we'll work with you until you are – that's our satisfaction guarantee.",
+            "We include 2 rounds of revisions in every project. If you're still not happy, we'll work with you until you are that's our satisfaction guarantee.",
     },
 ];
 

@@ -2,7 +2,6 @@ import Hero from "@/components/sections/Hero";
 import Problems from "@/components/sections/Problems";
 import Explore from "@/components/sections/Explore";
 import HowItWorks from "@/components/sections/HowItWorks";
-import TrustedBy from "@/components/sections/TrustedBy";
 import Portfolio from "@/components/sections/Portfolio";
 import About from "@/components/sections/About";
 import FAQ from "@/components/sections/FAQ";
@@ -24,10 +23,7 @@ export default function Home() {
       {/* How It Works Section - Viewport 4 */}
       <HowItWorks />
 
-      {/* Trusted By/Testimonials Section - Viewport 5 */}
-      <TrustedBy />
-
-      {/* Portfolio Section - Viewport 6 */}
+      {/* Portfolio Section - Viewport 5 */}
       <Portfolio />
 
       {/* About Us Section - Viewport 7 */}

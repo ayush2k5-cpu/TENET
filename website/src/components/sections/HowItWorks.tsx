@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { PROCESS_STEPS } from "@/lib/constants";
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
+import Stepper, { Step } from "@/components/interactive/Stepper";
 import {
     HiOutlineChatAlt2,
     HiOutlineTemplate,
@@ -10,174 +10,165 @@ import {
     HiOutlineLightningBolt,
 } from "react-icons/hi";
 
-const iconMap: { [key: string]: React.ElementType } = {
-    "message-circle": HiOutlineChatAlt2,
-    layout: HiOutlineTemplate,
-    upload: HiOutlineCloudUpload,
-    rocket: HiOutlineLightningBolt,
-};
+// Dynamically import Particles to avoid SSR issues with WebGL
+const Particles = dynamic(() => import("@/components/interactive/Particles"), {
+    ssr: false,
+});
 
 export default function HowItWorks() {
-    const sectionRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"],
-    });
-
-    const progressWidth = useTransform(scrollYProgress, [0.2, 0.8], ["0%", "100%"]);
-
     return (
         <section
             id="how-it-works"
-            ref={sectionRef}
-            className="section-padding"
-            style={{ background: "var(--color-background)" }}
+            className="section-padding relative overflow-hidden"
+            style={{
+                background: `linear-gradient(180deg, #f0f0eb 0%, #f8f8f5 50%, #f0f0eb 100%)`,
+            }}
         >
-            <div className="container-custom">
+            {/* Particles Background */}
+            <Particles
+                particleColors={["#1a1a1a", "#333333", "#D32F2F"]}
+                particleCount={300}
+                particleSpread={12}
+                speed={0.1}
+                particleBaseSize={120}
+                moveParticlesOnHover={true}
+                alphaParticles={false}
+                disableRotation={false}
+            />
+
+            {/* Subtle texture overlay */}
+            <div
+                className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                style={{
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+                }}
+            />
+
+            {/* Soft gradient accent */}
+            <div
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[60%] pointer-events-none"
+                style={{
+                    background: `radial-gradient(ellipse 80% 60% at 50% 0%, rgba(211, 47, 47, 0.08) 0%, transparent 70%)`,
+                }}
+            />
+
+            <div className="container-custom relative z-10">
                 {/* Section Heading */}
                 <motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.6 }}
-                    className="text-center mb-16 md:mb-20"
+                    className="text-center mb-8 md:mb-12"
                     style={{
                         fontFamily: "'Clash Display', Impact, sans-serif",
-                        color: "var(--color-text-primary)",
+                        color: "#1a1a1a",
                     }}
                 >
                     Simple Process, Fast Results
                 </motion.h2>
 
-                {/* Desktop Timeline */}
-                <div className="hidden md:block relative max-w-5xl mx-auto">
-                    {/* Timeline Track */}
-                    <div className="absolute top-16 left-0 right-0 h-1 bg-[var(--color-border)]">
-                        <motion.div
-                            className="h-full origin-left"
-                            style={{
-                                width: progressWidth,
-                                background: "var(--color-accent)",
-                            }}
-                        />
-                    </div>
-
-                    {/* Steps */}
-                    <div className="grid grid-cols-4 gap-8">
-                        {PROCESS_STEPS.map((step, index) => {
-                            const IconComponent = iconMap[step.icon] || HiOutlineChatAlt2;
-                            return (
-                                <motion.div
-                                    key={step.number}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    transition={{ duration: 0.5, delay: index * 0.15 }}
-                                    className="flex flex-col items-center text-center"
+                {/* Stepper Component */}
+                <motion.div
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                >
+                    <Stepper
+                        initialStep={1}
+                        onStepChange={(step) => {
+                            console.log("Step changed to:", step);
+                        }}
+                        onFinalStepCompleted={() => console.log("All steps completed!")}
+                        backButtonText="Previous"
+                        nextButtonText="Next"
+                    >
+                        {/* Step 1: Connect */}
+                        <Step>
+                            <div className="flex items-center gap-3 mb-4">
+                                <div
+                                    className="w-12 h-12 rounded-lg flex items-center justify-center"
+                                    style={{
+                                        background: "rgba(255, 213, 79, 0.1)",
+                                        border: "1px solid rgba(255, 213, 79, 0.3)",
+                                    }}
                                 >
-                                    {/* Icon above line */}
-                                    <div
-                                        className="w-12 h-12 rounded-lg flex items-center justify-center mb-4"
-                                        style={{
-                                            background: "rgba(211, 47, 47, 0.1)",
-                                            border: "1px solid var(--color-border)",
-                                        }}
-                                    >
-                                        <IconComponent
-                                            className="text-xl"
-                                            style={{ color: "var(--color-accent)" }}
-                                        />
-                                    </div>
+                                    <HiOutlineChatAlt2 className="text-2xl" style={{ color: "#FFD54F" }} />
+                                </div>
+                            </div>
+                            <h2>Connect with us</h2>
+                            <p>
+                                Message us with your business details and requirements. Tell us about your
+                                vision, target audience, and any specific features you need. We&apos;ll get back
+                                to you within 24 hours with a custom plan.
+                            </p>
+                        </Step>
 
-                                    {/* Number Circle on line */}
-                                    <div
-                                        className="w-12 h-12 rounded-full flex items-center justify-center mb-4 font-bold text-lg"
-                                        style={{
-                                            background: "var(--color-accent)",
-                                            color: "white",
-                                        }}
-                                    >
-                                        {step.number}
-                                    </div>
-
-                                    {/* Title */}
-                                    <h4
-                                        className="font-bold mb-2"
-                                        style={{ color: "var(--color-text-primary)" }}
-                                    >
-                                        {step.title}
-                                    </h4>
-
-                                    {/* Description */}
-                                    <p
-                                        className="text-sm leading-relaxed"
-                                        style={{ color: "var(--color-text-secondary)" }}
-                                    >
-                                        {step.description}
-                                    </p>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Mobile Timeline (Vertical) */}
-                <div className="md:hidden relative">
-                    {/* Vertical Line */}
-                    <div
-                        className="absolute left-6 top-0 bottom-0 w-0.5"
-                        style={{ background: "var(--color-border)" }}
-                    />
-
-                    <div className="space-y-8">
-                        {PROCESS_STEPS.map((step, index) => {
-                            const IconComponent = iconMap[step.icon] || HiOutlineChatAlt2;
-                            return (
-                                <motion.div
-                                    key={step.number}
-                                    initial={{ opacity: 0, x: -20 }}
-                                    whileInView={{ opacity: 1, x: 0 }}
-                                    viewport={{ once: true, margin: "-50px" }}
-                                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                                    className="flex gap-4 pl-2"
+                        {/* Step 2: Choose Template */}
+                        <Step>
+                            <div className="flex items-center gap-3 mb-4">
+                                <div
+                                    className="w-12 h-12 rounded-lg flex items-center justify-center"
+                                    style={{
+                                        background: "rgba(255, 213, 79, 0.1)",
+                                        border: "1px solid rgba(255, 213, 79, 0.3)",
+                                    }}
                                 >
-                                    {/* Number Circle */}
-                                    <div
-                                        className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 z-10"
-                                        style={{
-                                            background: "var(--color-accent)",
-                                            color: "white",
-                                        }}
-                                    >
-                                        {step.number}
-                                    </div>
+                                    <HiOutlineTemplate className="text-2xl" style={{ color: "#FFD54F" }} />
+                                </div>
+                            </div>
+                            <h2>Choose Template</h2>
+                            <p>
+                                Pick from our collection of modern and fully customizable designs, or get a
+                                completely custom design tailored to your brand. Each template is optimized
+                                for speed and conversions.
+                            </p>
+                        </Step>
 
-                                    {/* Content */}
-                                    <div className="pt-1">
-                                        <div className="flex items-center gap-2 mb-1">
-                                            <IconComponent
-                                                className="text-lg"
-                                                style={{ color: "var(--color-accent)" }}
-                                            />
-                                            <h4
-                                                className="font-bold"
-                                                style={{ color: "var(--color-text-primary)" }}
-                                            >
-                                                {step.title}
-                                            </h4>
-                                        </div>
-                                        <p
-                                            className="text-sm leading-relaxed"
-                                            style={{ color: "var(--color-text-secondary)" }}
-                                        >
-                                            {step.description}
-                                        </p>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                </div>
+                        {/* Step 3: Send Content */}
+                        <Step>
+                            <div className="flex items-center gap-3 mb-4">
+                                <div
+                                    className="w-12 h-12 rounded-lg flex items-center justify-center"
+                                    style={{
+                                        background: "rgba(255, 213, 79, 0.1)",
+                                        border: "1px solid rgba(255, 213, 79, 0.3)",
+                                    }}
+                                >
+                                    <HiOutlineCloudUpload className="text-2xl" style={{ color: "#FFD54F" }} />
+                                </div>
+                            </div>
+                            <h2>Send Content</h2>
+                            <p>
+                                Share your photos, text, and branding materials. We handle the rest—from
+                                layout optimization to image compression. Your content, our expertise,
+                                stunning results.
+                            </p>
+                        </Step>
+
+                        {/* Step 4: Launch */}
+                        <Step>
+                            <div className="flex items-center gap-3 mb-4">
+                                <div
+                                    className="w-12 h-12 rounded-lg flex items-center justify-center"
+                                    style={{
+                                        background: "rgba(255, 213, 79, 0.1)",
+                                        border: "1px solid rgba(255, 213, 79, 0.3)",
+                                    }}
+                                >
+                                    <HiOutlineLightningBolt className="text-2xl" style={{ color: "#FFD54F" }} />
+                                </div>
+                            </div>
+                            <h2>Launch</h2>
+                            <p>
+                                You go live and congratulations—you belong to the elite! Your website is now
+                                live, fast, and ready to convert visitors into customers. Welcome to the
+                                modern web.
+                            </p>
+                        </Step>
+                    </Stepper>
+                </motion.div>
             </div>
         </section>
     );
